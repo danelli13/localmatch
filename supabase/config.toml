@@ -1,2 +1,5 @@
 [functions.create-business]
 verify_jwt = true
+
+[functions.business-onboarding]
+verify_jwt = true

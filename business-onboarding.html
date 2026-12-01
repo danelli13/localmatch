@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Complete Business Registration | Little Ditty's Search</title>
+<style>
+:root{--gold:#f0df00;--ink:#090909;--paper:#f8f8f2;--line:#dedbb5;--muted:#686868}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#151515}
+header{background:#050505;color:white;border-bottom:2px solid var(--gold);padding:16px 4%}header a{color:white;text-decoration:none;font-weight:950;font-size:20px}header span{color:var(--gold)}
+main{max-width:820px;margin:42px auto;padding:0 20px 70px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 12px 40px #00000008}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#8b7300}h1{font-size:38px;letter-spacing:-1.5px;margin:10px 0}
+p{line-height:1.6;color:#666}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+label{display:block;font-size:13px;font-weight:800;margin:14px 0 7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d6d6ce;border-radius:10px;font:inherit;background:white;margin-top:7px}textarea{min-height:85px}
+button,.btn{border:0;border-radius:11px;padding:14px 19px;background:var(--gold);color:#111;font-weight:900;cursor:pointer;font:inherit}
+.hint{font-size:12px;color:#777}.message{padding:14px;border-radius:10px;background:#f7f4d7;color:#5b4e00;margin-top:16px}.error{background:#fff0ef;color:#9c2822}.success{background:#edf8ef;color:#1b6530}.hidden{display:none!important}
+footer{text-align:center;color:#777;font-size:12px;padding:25px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.card{padding:19px}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header><a href="/">Little Ditty's <span>Search</span></a></header>
+<main>
+<section class="card" id="loadingCard"><div class="eyebrow">EMAIL VERIFIED</div><h1>Preparing your registration…</h1><p>We're checking your account and loading your business details.</p></section>
+<section class="card hidden" id="notVerifiedCard"><div class="eyebrow">ONE MORE STEP</div><h1>Verify your email first.</h1><p>Open the confirmation email from Supabase and click its verification link. That link returns you here to complete your business registration.</p><a class="btn" href="/businesses.html">Back to business partners</a></section>
+<section class="card hidden" id="registrationCard">
+<div class="eyebrow">STEP 3 / SUBMIT FOR REVIEW</div><h1>Confirm your business details.</h1>
+<p>Your email is verified. Review your services, ZIP codes, and coverage radius. Your application will remain pending until Little Ditty's Search approves it. There is no payment during registration.</p>
+<form id="profileForm">
+<div class="grid">
+<div><label>Business name *<input name="business_name" required minlength="2" maxlength="160"></label></div>
+<div><label>Contact name *<input name="contact_name" required minlength="2" maxlength="120"></label></div>
+<div><label>Phone<input name="phone" maxlength="40"></label></div>
+<div><label>Website<input name="website" maxlength="250"></label></div>
+<div><label>Primary category *<select name="category" required>
+<option value="">Choose category</option>
+<option>Home Improvement</option><option>Home Services</option><option>Vehicles</option><option>Business & Office</option><option>Real Estate & Housing</option><option>Furniture & Home</option><option>Technology</option><option>Professional Services</option><option>Events & Entertainment</option><option>Something Else</option>
+</select></label></div>
+<div><label>Plan requested *<select name="plan_id" required><option value="">Choose plan</option><option value="starter">Starter</option><option value="growth">Growth</option><option value="premium">Premium</option></select></label></div>
+</div>
+<label>Services, products, specialties *<textarea name="services" required minlength="2" maxlength="2000"></textarea></label>
+<div class="grid">
+<div><label>ZIP codes served *<input name="zip_codes" required placeholder="15237, 15222, 15101"></label><div class="hint">Five-digit ZIP codes, separated by commas or spaces.</div></div>
+<div><label>Coverage radius in miles *<input name="service_radius_miles" type="number" min="1" max="250" value="15" required></label></div>
+</div>
+<label>Service area<input name="service_area" maxlength="250" placeholder="Pittsburgh and surrounding communities"></label>
+<label>Business description<textarea name="description" maxlength="1000"></textarea></label>
+<button type="submit" id="submitProfile" style="margin-top:20px">Submit business for review →</button>
+<div id="profileMessage" aria-live="polite"></div>
+</form>
+</section>
+<section class="card hidden" id="pendingCard">
+<div class="eyebrow">APPLICATION RECEIVED</div><h1>You're in the review queue.</h1>
+<p id="pendingText">Thanks for applying to join Little Ditty's Search. Your profile is saved but won't receive customer requests until it is approved.</p>
+<p><strong>No payment has been collected.</strong> We'll review your business information and activate your profile once it is approved.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn" href="/business.html">Go to business workspace</a><a href="/" style="align-self:center;color:#555">Return to homepage</a></div>
+</section>
+</main>
+<footer>Little Ditty's Search · Pittsburgh & surrounding communities</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+ const db=window.supabase.createClient("https://gbhyyvokowulxyqcbqvp.supabase.co","sb_publishable_lGzDmYYU08rNJv_qHhKDhw__1qXsEWU");
+ const $=id=>document.getElementById(id);
+ let currentUser=null;
+ const show=id=>{["loadingCard","notVerifiedCard","registrationCard","pendingCard"].forEach(k=>$(k).classList.toggle("hidden",k!==id));};
+ const setMessage=(text,error=false)=>{$("profileMessage").className="message"+(error?" error":"");$("profileMessage").textContent=text;};
+ function setForm(data){
+  const form=$("profileForm");
+  for(const [key,value] of Object.entries(data||{})){
+   if(form.elements[key])form.elements[key].value=value??"";
+  }
+  if(!form.elements.service_radius_miles.value)form.elements.service_radius_miles.value="15";
+ }
+ async function init(){
+  const {data:{session}}=await db.auth.getSession();
+  if(!session){show("notVerifiedCard");return;}
+  const {data:{user},error}=await db.auth.getUser();
+  if(error||!user){show("notVerifiedCard");return;}
+  currentUser=user;
+  if(!user.email_confirmed_at){show("notVerifiedCard");return;}
+  const {data:existing,error:membershipError}=await db.from("business_members").select("business_id,businesses(name,status)").eq("user_id",user.id).maybeSingle();
+  if(!membershipError&&existing?.businesses){
+   $("pendingText").textContent=existing.businesses.status==="active"
+    ? "Your business is already approved. You can open your business workspace."
+    : "Your application for "+existing.businesses.name+" is already submitted and is awaiting review.";
+   show("pendingCard");return;
+  }
+  const metadata=user.user_metadata?.business_registration||{};
+  setForm(metadata);show("registrationCard");
+ }
+ $("profileForm").addEventListener("submit",async event=>{
+  event.preventDefault();setMessage("");
+  const button=$("submitProfile"),values=Object.fromEntries(new FormData(event.currentTarget).entries());
+  const zips=String(values.zip_codes||"").split(/[\\s,;]+/).map(z=>z.replace(/[^0-9]/g,"")).filter(z=>/^\\d{5}$/.test(z));
+  if(!zips.length){setMessage("Enter at least one valid five-digit ZIP code.",true);return;}
+  if(!["starter","growth","premium"].includes(values.plan_id)){setMessage("Choose a plan to continue.",true);return;}
+  button.disabled=true;button.textContent="Submitting…";
+  const payload={...values,zip_codes:[...new Set(zips)].join(","),service_radius_miles:Number(values.service_radius_miles)};
+  const {data,error}=await db.functions.invoke("business-onboarding",{body:payload});
+  button.disabled=false;button.textContent="Submit business for review →";
+  if(error||data?.error){setMessage(data?.error||error?.message||"Your registration could not be submitted.",true);return;}
+  show("pendingCard");
+ });
+ init().catch(()=>show("notVerifiedCard"));
+})();
+</script>
+</body>
+</html>

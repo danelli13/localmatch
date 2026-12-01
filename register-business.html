@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Register your business with Little Ditty's Search and reach local customers across Pittsburgh.">
+<title>Business Partner Registration | Little Ditty's Search</title>
+<style>
+:root{--gold:#f0df00;--ink:#080808;--paper:#f8f8f2;--line:#dedbb5;--muted:#686868}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#161616}
+header{background:#050505;color:white;border-bottom:2px solid var(--gold);padding:16px 4%}
+nav{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-weight:950;font-size:20px;line-height:1}.brand span{display:block;color:var(--gold)}
+nav a{color:white;text-decoration:none;font-size:14px}
+main{max-width:900px;margin:38px auto;padding:0 20px 70px}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:1.7px;color:#8b7300}
+h1{font-size:clamp(34px,5vw,48px);letter-spacing:-1.8px;margin:10px 0}
+.intro{color:#636363;line-height:1.6;max-width:690px}
+.card{background:white;border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:26px;box-shadow:0 12px 40px #00000008}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+label{display:block;font-size:13px;font-weight:800;margin:14px 0 7px}
+input,select,textarea{width:100%;border:1px solid #d6d6ce;border-radius:10px;padding:13px 14px;font:inherit;background:#fff;margin-top:7px}
+textarea{min-height:92px;resize:vertical}
+small,.hint{color:#777;font-size:12px;line-height:1.5}
+button,.btn{border:0;border-radius:11px;padding:14px 20px;background:var(--gold);color:#111;font-weight:900;cursor:pointer;font:inherit}
+button:disabled{opacity:.55;cursor:wait}
+.actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.message{padding:14px 16px;border-radius:10px;background:#f7f4d7;color:#554a00;margin-top:16px;line-height:1.5;font-size:14px}
+.error{background:#fff0ef;color:#9c2822}
+.success{background:#edf8ef;color:#1b6530}
+.hidden{display:none!important}
+.plan-note{background:#fbfae8;border:1px solid #eee6a7;border-radius:12px;padding:14px;margin:14px 0 3px;font-size:13px;line-height:1.5}
+footer{padding:24px;text-align:center;font-size:12px;color:#777}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.card{padding:19px}.card h2{font-size:22px}}
+</style>
+</head>
+<body>
+<header><nav><a class="brand" href="/">Little Ditty's <span>Search</span></a><a href="/business.html">Already registered? Business sign in →</a></nav></header>
+<main>
+<div class="eyebrow">PITTSBURGH FOUNDING BUSINESS PROGRAM</div>
+<h1>Become a Little Ditty's Search partner.</h1>
+<p class="intro">Create your business account, tell us what you offer and where you work, and choose the plan that best fits. Registration is free. We will verify your email and review your business before activating it for customer matching.</p>
+<div class="card" id="signupCard">
+<h2>Create your business account</h2>
+<p class="hint">All fields marked * are required. You will receive an email confirmation before your business profile is submitted for review.</p>
+<form id="signupForm">
+<div class="grid">
+<div><label>Business name *<input name="business_name" required minlength="2" maxlength="160" autocomplete="organization" placeholder="Pittsburgh Auto Group"></label></div>
+<div><label>Your name *<input name="contact_name" required minlength="2" maxlength="120" autocomplete="name" placeholder="Business owner or contact"></label></div>
+<div><label>Business email / sign-in email *<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@business.com"></label></div>
+<div><label>Phone<input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="(412) 555-0123"></label></div>
+<div><label>Website<input name="website" type="text" maxlength="250" placeholder="www.yourbusiness.com"></label></div>
+<div><label>Business category *<select name="category" required>
+<option value="">Choose your category</option>
+<option>Home Improvement</option><option>Home Services</option><option>Vehicles</option><option>Business & Office</option><option>Real Estate & Housing</option><option>Furniture & Home</option><option>Technology</option><option>Professional Services</option><option>Events & Entertainment</option><option>Something Else</option>
+</select></label></div>
+</div>
+<label>Services, products, and specialties *<textarea name="services" required minlength="2" maxlength="2000" placeholder="Examples: new car sales, used car sales, auto financing, trade-ins; or flooring installation, hardwood, LVP, laminate…"></textarea></label>
+<div class="grid">
+<div><label>ZIP codes you serve *<input name="zip_codes" required placeholder="15237, 15222, 15101" inputmode="numeric"></label><div class="hint">Enter one or more five-digit ZIP codes, separated by commas or spaces.</div></div>
+<div><label>Matching radius (miles) *<input name="service_radius_miles" type="number" min="1" max="250" step="1" value="15" required></label><div class="hint">Customers in nearby ZIP codes can also be matched within this radius.</div></div>
+</div>
+<label>Service area description<input name="service_area" maxlength="250" placeholder="Pittsburgh, North Hills, Allegheny County…"></label>
+<label>Business description<textarea name="description" maxlength="1000" placeholder="A short description customers may eventually see on your business profile."></textarea></label>
+<label>Choose a plan *<select name="plan_id" id="planId" required>
+<option value="">Select a plan</option>
+<option value="starter">Starter — pay per accepted lead</option>
+<option value="growth">Growth — monthly plan</option>
+<option value="premium">Premium — custom plan</option>
+</select></label>
+<div class="plan-note"><strong>No payment is collected during registration.</strong> Plan pricing and billing are not active yet. Your selection is saved as a preference for our review. We will contact you before any paid plan or charge is enabled.</div>
+<div class="grid">
+<div><label>Create password *<input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label></div>
+<div><label>Confirm password *<input name="password_confirm" type="password" required minlength="8" autocomplete="new-password" placeholder="Re-enter password"></label></div>
+</div>
+<label style="display:flex;gap:10px;align-items:flex-start;font-weight:600"><input type="checkbox" name="terms" required style="width:auto;margin:2px 0 0">I confirm that I am authorized to register this business and that the information above is accurate.</label>
+<div class="actions"><button type="submit" id="submitSignup">Create account & send verification email</button><a href="/business.html" style="font-size:13px;color:#555">Already have an account?</a></div>
+<div id="signupMessage" aria-live="polite"></div>
+</form>
+</div>
+<div class="card hidden" id="emailSentCard">
+<div class="eyebrow">STEP 2 / VERIFY YOUR EMAIL</div>
+<h2>Check your inbox.</h2>
+<p id="emailSentMessage">We sent a confirmation link to your business email. Open that message and click the link to verify your address. You will return here to finish submitting your business profile.</p>
+<p class="hint">If it doesn't appear, check your spam or junk folder. Use the same browser when opening the confirmation link.</p>
+<a class="btn" href="/business.html">Go to business sign in</a>
+</div>
+</main>
+<footer>Little Ditty's Search · Pittsburgh & surrounding communities</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+ const db=window.supabase.createClient("https://gbhyyvokowulxyqcbqvp.supabase.co","sb_publishable_lGzDmYYU08rNJv_qHhKDhw__1qXsEWU");
+ const form=document.getElementById("signupForm"),button=document.getElementById("submitSignup"),message=document.getElementById("signupMessage");
+ const $=id=>document.getElementById(id);
+ const params=new URLSearchParams(location.search),selected=params.get("plan");
+ if(["starter","growth","premium"].includes(selected))$("planId").value=selected;
+ const setMessage=(text,error=false)=>{message.className="message"+(error?" error":"");message.textContent=text;};
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();setMessage("");
+  const values=Object.fromEntries(new FormData(form).entries());
+  if(values.password!==values.password_confirm){setMessage("Your passwords do not match.",true);return;}
+  const zips=String(values.zip_codes||"").split(/[\\s,;]+/).map(z=>z.replace(/[^0-9]/g,"")).filter(z=>/^\\d{5}$/.test(z));
+  if(!zips.length){setMessage("Enter at least one valid five-digit ZIP code.",true);return;}
+  if(!values.terms){setMessage("Please confirm you are authorized to register this business.",true);return;}
+  const registration={
+   business_name:values.business_name.trim(),contact_name:values.contact_name.trim(),phone:values.phone.trim(),
+   website:values.website.trim(),category:values.category,services:values.services.trim(),
+   zip_codes:[...new Set(zips)].join(","),service_radius_miles:Number(values.service_radius_miles),
+   service_area:values.service_area.trim(),description:values.description.trim(),plan_id:values.plan_id
+  };
+  button.disabled=true;button.textContent="Creating account…";
+  const {data,error}=await db.auth.signUp({
+   email:values.email.trim().toLowerCase(),password:values.password,
+   options:{
+    data:{business_registration:registration},
+    emailRedirectTo:location.origin+"/business-onboarding.html"
+   }
+  });
+  if(error){button.disabled=false;button.textContent="Create account & send verification email";setMessage(error.message,true);return;}
+  if(data.session){
+   location.assign("/business-onboarding.html");
+   return;
+  }
+  $("signupCard").classList.add("hidden");$("emailSentCard").classList.remove("hidden");
+  $("emailSentMessage").textContent="We sent a confirmation link to "+values.email.trim()+". Open that message and click the link to verify your address. You'll return here to finish submitting your business profile.";
+ });
+})();
+</script>
+</body>
+</html>
