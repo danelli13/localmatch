@@ -50,7 +50,7 @@ Deno.serve(async (req: Request) => {
   const radiusRaw = Number(body.service_radius_miles ?? 15);
   const radius = Number.isInteger(radiusRaw) && radiusRaw >= 1 && radiusRaw <= 250 ? radiusRaw : 15;
   const zipCodes = [...new Set(
-    String(body.zip_codes ?? "").split(/[\\s,;]+/).map((z) => z.replace(/[^0-9]/g, "")).filter((z) => /^\\d{5}$/.test(z))
+    String(body.zip_codes ?? "").split(/[\s,;]+/).map((z) => z.replace(/[^0-9]/g, "")).filter((z) => /^\d{5}$/.test(z))
   )].slice(0, 100);
 
   if (name.length < 2 || contactName.length < 2 || !email || category.length < 2 || services.length < 2) {

@@ -92,7 +92,7 @@ footer{text-align:center;color:#777;font-size:12px;padding:25px}
  $("profileForm").addEventListener("submit",async event=>{
   event.preventDefault();setMessage("");
   const button=$("submitProfile"),values=Object.fromEntries(new FormData(event.currentTarget).entries());
-  const zips=String(values.zip_codes||"").split(/[\\s,;]+/).map(z=>z.replace(/[^0-9]/g,"")).filter(z=>/^\\d{5}$/.test(z));
+  const zips=String(values.zip_codes||"").split(/[\s,;]+/).map(z=>z.replace(/[^0-9]/g,"")).filter(z=>/^\d{5}$/.test(z));
   if(!zips.length){setMessage("Enter at least one valid five-digit ZIP code.",true);return;}
   if(!["starter","growth","premium"].includes(values.plan_id)){setMessage("Choose a plan to continue.",true);return;}
   button.disabled=true;button.textContent="Submitting…";

@@ -38,7 +38,7 @@ Deno.serve(async(req:Request)=>{
   return reply({success:true,message:"Business approved. Its provider profile is now active and eligible for matching."});
  }
  const name=String(body.business_name??"").trim(),category=String(body.category??"").trim(),email=String(body.owner_email??"").trim().toLowerCase(),phone=String(body.phone??"").trim(),zip=String(body.zip??"").trim(),area=String(body.service_area??"").trim(),services=String(body.services??"").trim(),radiusRaw=Number(body.service_radius_miles??55),radius=Number.isInteger(radiusRaw)&&radiusRaw>=1&&radiusRaw<=250?radiusRaw:55;
- if(!name||!category||!email||! /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))return reply({error:"Business name, valid owner email, and category are required."},400);
+ if(!name||!category||!email||! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return reply({error:"Business name, valid owner email, and category are required."},400);
  const slug=name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48)+"-"+crypto.randomUUID().slice(0,8);
  const {data:business,error:be}=await admin.from("businesses").insert({name,slug,status:"active",email,phone}).select("id,name,slug").single();
  if(be)return reply({error:be.message},400);

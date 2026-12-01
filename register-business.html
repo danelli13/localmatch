@@ -100,7 +100,7 @@ footer{padding:24px;text-align:center;font-size:12px;color:#777}
   event.preventDefault();setMessage("");
   const values=Object.fromEntries(new FormData(form).entries());
   if(values.password!==values.password_confirm){setMessage("Your passwords do not match.",true);return;}
-  const zips=String(values.zip_codes||"").split(/[\\s,;]+/).map(z=>z.replace(/[^0-9]/g,"")).filter(z=>/^\\d{5}$/.test(z));
+  const zips=String(values.zip_codes||"").split(/[\s,;]+/).map(z=>z.replace(/[^0-9]/g,"")).filter(z=>/^\d{5}$/.test(z));
   if(!zips.length){setMessage("Enter at least one valid five-digit ZIP code.",true);return;}
   if(!values.terms){setMessage("Please confirm you are authorized to register this business.",true);return;}
   const registration={
