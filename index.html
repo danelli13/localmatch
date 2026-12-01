@@ -355,6 +355,20 @@ body .steps .step-num{width:54px;height:54px;border-radius:14px;background:#f2d4
 body .steps .step strong{font-size:19px;color:white}body .steps .step small{font-size:16px;color:white}
 @media(max-width:900px){body .hero .hero-inner{width:calc(100% - 36px)!important;min-height:0;grid-template-columns:1fr;padding:36px 0 8px;gap:12px}body .hero h1{white-space:normal;font-size:clamp(46px,8vw,68px)}body .hero .visual{min-height:0}body .hero .mascot-hero{height:auto;max-height:420px;width:min(100%,620px)}body .hero .hero-benefits{width:calc(100% - 36px);grid-template-columns:1fr;gap:14px;padding:18px 0 24px}body .hero .hero-benefits>i{height:1px;width:100%}body .hero .hero-benefits strong{font-size:22px}body .hero .hero-benefits small{font-size:15px}body .steps-inner{width:calc(100% - 36px);grid-template-columns:1fr;gap:18px}}
 @media(max-width:600px){body .nav{width:calc(100% - 24px)!important}body .nav-right{gap:8px;font-size:11px}body .nav-cta{padding:10px 12px}body .hero .hero-inner{width:calc(100% - 28px)!important;padding:28px 0 8px}body .hero h1{font-size:42px;letter-spacing:-1.5px}body .hero .hero-subtitle{font-size:17px;margin-bottom:22px}body .hero .quick-search{padding:10px}body .hero .quick-search select,body .hero .quick-search input{height:55px;font-size:14px}body .hero .quick-row{grid-template-columns:1fr;gap:9px}body .hero .quick-row button{min-height:55px;font-size:19px}body .hero .mascot-hero{max-height:290px}body .hero .hero-benefits,body .steps-inner{width:calc(100% - 28px)}}
+
+/* Final mascot transparency override: keep the PNG cutout clean on the hero */
+body .hero .visual,
+body .hero .mascot-hero {
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+body .hero .mascot-hero {
+  mix-blend-mode: normal !important;
+  object-fit: contain !important;
+}
 </style>
 </head>
 <body id="top">
