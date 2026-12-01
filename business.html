@@ -33,7 +33,7 @@
   business=m;
   $('login').classList.add('hidden');$('logout').classList.remove('hidden');
   if(m.businesses.status==='pending'){
-   $('pendingDescription').textContent='Your application for '+m.businesses.name+' has been received. You can sign in, but customer requests will only be matched to your business after Little Ditty's Search approves it.';
+   $('pendingDescription').textContent="Your application for "+m.businesses.name+" has been received. You can sign in, but customer requests will only be matched to your business after Little Ditty's Search approves it.";
    $('pendingState').classList.remove('hidden');return;
   }
   if(m.businesses.status!=='active'){
