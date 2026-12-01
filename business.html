@@ -29,7 +29,7 @@
  async function start(){
   const {data:{user}}=await db.auth.getUser();if(!user)return;
   const {data:m,error}=await db.from('business_members').select('business_id,role,businesses(name,status)').eq('user_id',user.id).maybeSingle();
-  if(error||!m||!m.businesses){message($('loginMessage'),error?.message||'No business profile is linked to this account. Contact Little Ditty's Search for help.',true);await db.auth.signOut();return}
+  if(error||!m||!m.businesses){message($('loginMessage'),error?.message||"No business profile is linked to this account. Contact Little Ditty's Search for help.",true);await db.auth.signOut();return}
   business=m;
   $('login').classList.add('hidden');$('logout').classList.remove('hidden');
   if(m.businesses.status==='pending'){
