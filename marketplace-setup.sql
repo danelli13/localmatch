@@ -1,21 +1,35 @@
 -- Little Ditty's Marketplace: enable authenticated seller posting and image uploads.
--- This preserves the existing moderated marketplace_listings table.
+-- Preserves the existing moderated marketplace_listings table.
 grant select on public.marketplace_listings to anon, authenticated;
 grant insert, update, delete on public.marketplace_listings to authenticated;
 
 drop policy if exists "Authenticated sellers can submit their own pending listings" on public.marketplace_listings;
 create policy "Authenticated sellers can submit their own pending listings"
 on public.marketplace_listings for insert to authenticated
-with check (
-  seller_user_id = (select auth.uid())
-  and status = 'pending'
-  and available = true
-);
+with check (seller_user_id = (select auth.uid()) and status = 'pending' and available = true);
 
 drop policy if exists "Owners can delete their own marketplace listings" on public.marketplace_listings;
 create policy "Owners can delete their own marketplace listings"
 on public.marketplace_listings for delete to authenticated
 using (seller_user_id = (select auth.uid()));
+
+drop policy if exists "Public can submit pending marketplace listings" on public.marketplace_listings;
+create policy "Public can submit pending marketplace listings"
+on public.marketplace_listings for insert to anon
+with check (status = 'pending' and available = true and seller_user_id is null);
+
+drop policy if exists "Public can view published marketplace listings" on public.marketplace_listings;
+create policy "Public can view published marketplace listings"
+on public.marketplace_listings for select to anon
+using (status = 'published' and available = true);
+
+drop policy if exists "Owners can view their marketplace submissions" on public.marketplace_listings;
+create policy "Owners can view their marketplace submissions"
+on public.marketplace_listings for select to authenticated
+using (seller_user_id = (select auth.uid()) or (status = 'published' and available = true));
+
+create index if not exists marketplace_listings_seller_user_id_idx
+on public.marketplace_listings (seller_user_id);
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('marketplace-images','marketplace-images',true,5242880,array['image/jpeg','image/png','image/webp'])
